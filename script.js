@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
     link.click();
   });
 
-  // 5. WhatsApp RSVP Submission
+// 5. WhatsApp RSVP Submission
   document.getElementById("rsvp-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("guest-name").value.trim();
@@ -117,13 +117,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const count = document.getElementById("guest-count").value;
     const msg = document.getElementById("guest-message").value.trim();
 
-    const text = `Hello! RSVP for ${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}'s Wedding:%0A` +
-                 `*Name:* ${name}%0A` +
-                 `*Response:* ${status}%0A` +
-                 `*Guests:* ${count}%0A` +
-                 (msg ? `*Wishes:* ${msg}` : "");
+    const rawText = `Hello! RSVP for ${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}'s Wedding:\n` +
+                    `*Name:* ${name}\n` +
+                    `*Response:* ${status}\n` +
+                    `*Guests:* ${count}\n` +
+                    (msg ? `*Wishes:* ${msg}` : "");
 
-    window.open(`https://wa.me/${WEDDING_CONFIG.rsvpWhatsAppNumber}?text=${text}`, "_blank");
+    const encodedText = encodeURIComponent(rawText);
+    const cleanPhone = String(WEDDING_CONFIG.rsvpWhatsAppNumber).replace(/\D+/g, "");
+    window.open(`https://wa.me/${cleanPhone}?text=${encodedText}`, "_blank");
   });
 
   // 6. Scroll Reveal Observer
