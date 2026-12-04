@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation | Bride & Groom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Ambient Music -->
+  <audio id="bg-music" loop>
+    <source src="assets/wedding-music.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-toggle" class="music-btn" aria-label="Toggle Background Music" title="Play/Pause Music">
+    <span id="music-icon">🎵</span>
+  </button>
+
+  <!-- Floating Golden Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Opening Envelope / Curtain Overlay -->
+  <div id="welcome-overlay" class="overlay">
+    <div class="overlay-card">
+      <div class="mandala-ornament">❖</div>
+      <p class="sub-greeting">Shubho Bibaho</p>
+      <h1 class="overlay-names" id="overlay-couple-names">Groom & Bride</h1>
+      <p class="overlay-date" id="overlay-date-text">14 February 2027</p>
+      <button id="open-invite-btn" class="gold-btn">Open Invitation</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content" class="hidden-content">
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="arch-frame">
+        <div class="top-blessing">|| Sri Sri Ganeshaya Namah ||</div>
+        <p class="invite-intro">Together with their families</p>
+        <h1 class="couple-title">
+          <span id="groom-name">Groom Full Name</span>
+          <span class="ampersand">&amp;</span>
+          <span id="bride-name">Bride Full Name</span>
+        </h1>
+        <p class="invite-request">Request the honour of your gracious presence at their wedding ceremony</p>
+        <div class="date-badge">
+          <span id="wedding-day">Sunday</span>
+          <span class="divider">•</span>
+          <span id="wedding-date-display">14 February 2027</span>
+        </div>
+        <a href="#events" class="scroll-down">↓ Scroll for Details ↓</a>
+      </div>
+    </header>
+
+    <!-- Countdown Timer Section -->
+    <section class="countdown-section reveal">
+      <h2 class="section-heading">Counting Down to Forever</h2>
+      <div class="countdown-grid" id="countdown">
+        <div class="time-box"><span id="days">00</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Seconds</small></div>
+      </div>
+    </section>
+
+    <!-- Couple & Family Section -->
+    <section class="couple-section reveal">
+      <h2 class="section-heading">The Bride &amp; The Groom</h2>
+      <div class="couple-cards">
+        <div class="person-card">
+          <div class="photo-ring">
+            <img src="assets/groom.jpg" alt="Groom" onerror="this.src='https://placehold.co/300x300/5c0a18/f5d78e?text=Groom'">
+          </div>
+          <h3 id="card-groom-name">Groom Full Name</h3>
+          <p class="parents-info" id="groom-parents">Son of Smt. [Mother's Name] &amp; Sri [Father's Name]</p>
+          <p class="address-info" id="groom-address">Kolkata, West Bengal</p>
+        </div>
+
+        <div class="heart-divider">❦</div>
+
+        <div class="person-card">
+          <div class="photo-ring">
+            <img src="assets/bride.jpg" alt="Bride" onerror="this.src='https://placehold.co/300x300/5c0a18/f5d78e?text=Bride'">
+          </div>
+          <h3 id="card-bride-name">Bride Full Name</h3>
+          <p class="parents-info" id="bride-parents">Daughter of Smt. [Mother's Name] &amp; Sri [Father's Name]</p>
+          <p class="address-info" id="bride-address">Kolkata, West Bengal</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Itinerary Section -->
+    <section id="events" class="events-section reveal">
+      <h2 class="section-heading">Wedding Celebrations</h2>
+      <div class="events-grid" id="events-container"></div>
+    </section>
+
+    <!-- Venue & Map Section -->
+    <section class="venue-section reveal">
+      <h2 class="section-heading">Wedding Venue</h2>
+      <div class="venue-card">
+        <h3 id="venue-name">Royal Heritage Banquet Hall</h3>
+        <p id="venue-address">123 Celebration Avenue, Kolkata, West Bengal 700001</p>
+        <div class="venue-actions">
+          <a id="map-link" href="https://maps.google.com" target="_blank" rel="noopener" class="gold-btn">Open in Google Maps</a>
+          <button id="add-calendar-btn" class="outline-btn">Add to Calendar (.ics)</button>
+        </div>
+        <div class="map-embed-wrapper">
+          <iframe id="map-iframe" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery-section reveal">
+      <h2 class="section-heading">Captured Moments</h2>
+      <div class="gallery-grid" id="gallery-container">
+        <img src="assets/photo1.jpg" alt="Couple Moment 1" onerror="this.src='https://placehold.co/400x500/4a0814/f5d78e?text=Photo+1'">
+        <img src="assets/photo2.jpg" alt="Couple Moment 2" onerror="this.src='https://placehold.co/400x500/4a0814/f5d78e?text=Photo+2'">
+        <img src="assets/photo3.jpg" alt="Couple Moment 3" onerror="this.src='https://placehold.co/400x500/4a0814/f5d78e?text=Photo+3'">
+      </div>
+    </section>
+
+    <!-- RSVP & Blessings Section -->
+    <section class="rsvp-section reveal">
+      <h2 class="section-heading">RSVP &amp; Blessings</h2>
+      <div class="rsvp-card">
+        <p>Kindly confirm your presence to help us make arrangements for your warm welcome.</p>
+        <form id="rsvp-form">
+          <input type="text" id="guest-name" placeholder="Your Full Name" required />
+          <select id="guest-attending" required>
+            <option value="Joyfully Accepts">Joyfully Accepts</option>
+            <option value="Regretfully Declines">Regretfully Declines</option>
+          </select>
+          <input type="number" id="guest-count" min="1" max="10" value="1" placeholder="Number of Guests" required />
+          <textarea id="guest-message" rows="3" placeholder="Write your wishes & blessings for the couple..."></textarea>
+          <button type="submit" class="gold-btn">Send RSVP via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer-names" id="footer-names">Groom &amp; Bride</p>
+      <p class="footer-note">We look forward to celebrating this joyous occasion with you!</p>
+    </footer>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
