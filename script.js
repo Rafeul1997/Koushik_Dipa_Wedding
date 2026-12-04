@@ -1,0 +1,178 @@
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Populate Content from WEDDING_CONFIG
+  document.title = `Wedding Invitation | ${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}`;
+  document.getElementById("overlay-couple-names").textContent = `${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}`;
+  document.getElementById("overlay-date-text").textContent = WEDDING_CONFIG.weddingDate.displayDate;
+
+  document.getElementById("groom-name").textContent = WEDDING_CONFIG.groom.fullName;
+  document.getElementById("bride-name").textContent = WEDDING_CONFIG.bride.fullName;
+  document.getElementById("wedding-day").textContent = WEDDING_CONFIG.weddingDate.dayOfWeek;
+  document.getElementById("wedding-date-display").textContent = WEDDING_CONFIG.weddingDate.displayDate;
+
+  document.getElementById("card-groom-name").textContent = WEDDING_CONFIG.groom.fullName;
+  document.getElementById("groom-parents").textContent = WEDDING_CONFIG.groom.parents;
+  document.getElementById("groom-address").textContent = WEDDING_CONFIG.groom.address;
+
+  document.getElementById("card-bride-name").textContent = WEDDING_CONFIG.bride.fullName;
+  document.getElementById("bride-parents").textContent = WEDDING_CONFIG.bride.parents;
+  document.getElementById("bride-address").textContent = WEDDING_CONFIG.bride.address;
+
+  document.getElementById("venue-name").textContent = WEDDING_CONFIG.venue.name;
+  document.getElementById("venue-address").textContent = WEDDING_CONFIG.venue.address;
+  document.getElementById("map-link").href = WEDDING_CONFIG.venue.googleMapsUrl;
+  document.getElementById("map-iframe").src = WEDDING_CONFIG.venue.embedIframeUrl;
+  document.getElementById("footer-names").textContent = `${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}`;
+
+  // Render Events
+  const eventsContainer = document.getElementById("events-container");
+  eventsContainer.innerHTML = WEDDING_CONFIG.events.map(ev => `
+    <div class="event-card">
+      <div class="event-icon">${ev.icon}</div>
+      <h3>${ev.title}</h3>
+      <p class="event-date">${ev.date}</p>
+      <p class="event-time">${ev.time}</p>
+      <p class="event-venue">${ev.venue}</p>
+    </div>
+  `).join("");
+
+  // 2. Opening Overlay & Background Music
+  const overlay = document.getElementById("welcome-overlay");
+  const mainContent = document.getElementById("main-content");
+  const openBtn = document.getElementById("open-invite-btn");
+  const bgMusic = document.getElementById("bg-music");
+  const musicBtn = document.getElementById("music-toggle");
+  let isPlaying = false;
+
+  openBtn.addEventListener("click", () => {
+    overlay.classList.add("fade-out");
+    mainContent.classList.add("visible");
+    bgMusic.play().then(() => {
+      isPlaying = true;
+      musicBtn.classList.add("playing");
+    }).catch(() => {});
+  });
+
+  musicBtn.addEventListener("click", () => {
+    if (isPlaying) {
+      bgMusic.pause();
+      musicBtn.classList.remove("playing");
+    } else {
+      bgMusic.play();
+      musicBtn.classList.add("playing");
+    }
+    isPlaying = !isPlaying;
+  });
+
+  // 3. Live Countdown Timer
+  const targetTime = new Date(WEDDING_CONFIG.weddingDate.isoTarget).getTime();
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = targetTime - now;
+    if (diff <= 0) {
+      document.getElementById("countdown").innerHTML = "<p style='grid-column:1/-1;font-size:1.4rem;color:#fae39c;'>The Wedding Celebration Has Begun!</p>";
+      return;
+    }
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / 1000 / 60) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").textContent = String(d).padStart(2, "0");
+    document.getElementById("hours").textContent = String(h).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // 4. Downloadable Calendar Invite (.ics)
+  document.getElementById("add-calendar-btn").addEventListener("click", () => {
+    const start = WEDDING_CONFIG.weddingDate.isoTarget.replace(/[-:]/g, "");
+    const title = `Wedding of ${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}`;
+    const location = `${WEDDING_CONFIG.venue.name}, ${WEDDING_CONFIG.venue.address}`;
+    const icsContent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "BEGIN:VEVENT",
+      `DTSTART:${start}`,
+      `SUMMARY:${title}`,
+      `LOCATION:${location}`,
+      `DESCRIPTION:You are warmly invited to the wedding of ${WEDDING_CONFIG.groom.fullName} & ${WEDDING_CONFIG.bride.fullName}!`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `${WEDDING_CONFIG.groom.shortName}-${WEDDING_CONFIG.bride.shortName}-Wedding.ics`;
+    link.click();
+  });
+
+  // 5. WhatsApp RSVP Submission
+  document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("guest-name").value.trim();
+    const status = document.getElementById("guest-attending").value;
+    const count = document.getElementById("guest-count").value;
+    const msg = document.getElementById("guest-message").value.trim();
+
+    const text = `Hello! RSVP for ${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}'s Wedding:%0A` +
+                 `*Name:* ${name}%0A` +
+                 `*Response:* ${status}%0A` +
+                 `*Guests:* ${count}%0A` +
+                 (msg ? `*Wishes:* ${msg}` : "");
+
+    window.open(`https://wa.me/${WEDDING_CONFIG.rsvpWhatsAppNumber}?text=${text}`, "_blank");
+  });
+
+  // 6. Scroll Reveal Observer
+  const reveals = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("active");
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // 7. Floating Golden Petals Canvas
+  const canvas = document.getElementById("petals-canvas");
+  const ctx = canvas.getContext("2d");
+  let petals = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  for (let i = 0; i < 32; i++) {
+    petals.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 4 + 2,
+      speedY: Math.random() * 0.8 + 0.3,
+      speedX: Math.random() * 0.6 - 0.3,
+      alpha: Math.random() * 0.6 + 0.25
+    });
+  }
+
+  function animatePetals() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    petals.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245, 215, 142, ${p.alpha})`;
+      ctx.fill();
+      p.y += p.speedY;
+      p.x += p.speedX;
+      if (p.y > canvas.height) {
+        p.y = -10;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+    requestAnimationFrame(animatePetals);
+  }
+  animatePetals();
+});
