@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const count = document.getElementById("guest-count").value;
     const msg = document.getElementById("guest-message").value.trim();
 
-    const rawText = `Hello! RSVP for ${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}'s Wedding:\n` +
+    const rawText = `So thrilled to hear the wonderful news—warmest congratulations to you both, and I’ll definitely be there to celebrate your big day !` +
                     `*Name:* ${name}\n` +
                     `*Response:* ${status}\n` +
                     `*Guests:* ${count}\n` +
