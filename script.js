@@ -87,14 +87,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 4. Downloadable Calendar Invite (.ics)
   document.getElementById("add-calendar-btn").addEventListener("click", () => {
-    const start = WEDDING_CONFIG.weddingDate.isoTarget.replace(/[-:]/g, "");
+    const startDate = new Date(WEDDING_CONFIG.weddingDate.isoTarget);
+    const endDate = new Date(startDate.getTime() + 4 * 60 * 60 * 1000); // 4-hour event duration
+
+    const formatICSDate = (date) => {
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+    };
+
+    const dtStart = formatICSDate(startDate);
+    const dtEnd = formatICSDate(endDate);
+    const dtStamp = formatICSDate(new Date());
     const title = `Wedding of ${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}`;
     const location = `${WEDDING_CONFIG.venue.name}, ${WEDDING_CONFIG.venue.address}`;
+
     const icsContent = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
+      "PRODID:-//Wedding Invitation//EN",
+      "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
-      `DTSTART:${start}`,
+      `UID:${dtStart}-${Date.now()}@weddinginvite`,
+      `DTSTAMP:${dtStamp}`,
+      `DTSTART:${dtStart}`,
+      `DTEND:${dtEnd}`,
       `SUMMARY:${title}`,
       `LOCATION:${location}`,
       `DESCRIPTION:You are warmly invited to the wedding of ${WEDDING_CONFIG.groom.fullName} & ${WEDDING_CONFIG.bride.fullName}!`,
@@ -106,7 +122,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = `${WEDDING_CONFIG.groom.shortName}-${WEDDING_CONFIG.bride.shortName}-Wedding.ics`;
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
   });
 
 // 5. WhatsApp RSVP Submission
