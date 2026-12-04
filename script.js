@@ -114,14 +114,18 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const name = document.getElementById("guest-name").value.trim();
     const status = document.getElementById("guest-attending").value;
-    const count = document.getElementById("guest-count").value;
+    const count = Number(document.getElementById("guest-count").value);
     const msg = document.getElementById("guest-message").value.trim();
 
-    const rawText = `So thrilled to hear the wonderful news—warmest congratulations to you both, and I’ll definitely be there to celebrate your big day !` +
-                    `*Name:* ${name}\n` +
-                    `*Response:* ${status}\n` +
-                    `*Guests:* ${count}\n` +
-                    (msg ? `*Wishes:* ${msg}` : "");
+    const guestPhrase = count === 1 ? "I'll be coming solo" : `there will be ${count} of us joining in`;
+
+    const rawText = status === "Joyfully Accepts"
+      ? `So thrilled to hear the wonderful news—warmest congratulations to you both, and I’ll definitely be there to celebrate your big day! ` +
+        `This is ${name}, and ${guestPhrase} for ${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName}'s wedding.` +
+        (msg ? ` ${msg}` : "")
+      : `Warmest congratulations to ${WEDDING_CONFIG.groom.shortName} & ${WEDDING_CONFIG.bride.shortName} on this wonderful news! ` +
+        `This is ${name}—sadly I won't be able to make it in person, though my warmest wishes are with you both.` +
+        (msg ? ` ${msg}` : "");
 
     const encodedText = encodeURIComponent(rawText);
     const cleanPhone = String(WEDDING_CONFIG.rsvpWhatsAppNumber).replace(/\D+/g, "");
