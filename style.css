@@ -108,11 +108,11 @@ body {
   text-transform: uppercase;
 }
 .overlay-names {
-  font-family: 'Great Vibes', cursive;
-  font-size: 3.4rem;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2.3rem;
   color: var(--gold-main);
   margin: 18px 0 8px;
-  font-weight: 400;
+  font-weight: 700;
 }
 .overlay-date {
   font-family: 'Cormorant Garamond', serif;
@@ -213,11 +213,11 @@ section, header {
   color: var(--text-muted);
 }
 .couple-title {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(3.2rem, 8vw, 5.2rem);
-  font-weight: 400;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  font-weight: 700;
   color: var(--gold-light);
-  line-height: 1.15;
+  line-height: 1.25;
   margin: 22px 0;
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
 }
@@ -338,10 +338,10 @@ section, header {
   border-radius: 50%;
 }
 .person-card h3 {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2.4rem;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.65rem;
   color: var(--gold-light);
-  font-weight: 400;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 .parents-info {
@@ -501,8 +501,8 @@ section, header {
   z-index: 10;
 }
 .footer-names {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2.8rem;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2rem;
   color: var(--gold-light);
   margin-bottom: 8px;
 }
