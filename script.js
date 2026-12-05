@@ -85,9 +85,9 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 4. Downloadable Calendar Invite (.ics)
+ // 4. Downloadable Calendar Invite (.ics)
   document.getElementById("add-calendar-btn").addEventListener("click", () => {
-    const startDate = new Date(WEDDING_CONFIG.weddingDate.isoTarget);
+    const startDate = new Date("2027-02-24T18:00:00"); // 24 Feb 2027, 6:00 PM
     const endDate = new Date(startDate.getTime() + 4 * 60 * 60 * 1000); // 4-hour event duration
 
     const formatICSDate = (date) => {
